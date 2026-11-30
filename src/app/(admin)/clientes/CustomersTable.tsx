@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Customer } from "@/types/domain";
-import { Modal, Field, inputCls, btnPrimary, btnSecondary, btnDanger, thCls, tdCls } from "@/components/ui";
+import { Modal, Field, Badge, EmptyState, inputCls, btnPrimary, btnSecondary, btnDanger, thCls, tdCls } from "@/components/ui";
+import { IconSearch, IconPlus, IconUsers } from "@/components/icons";
 
 type Errors = Record<string, string>;
 
@@ -72,28 +73,32 @@ export function CustomersTable({ customers, initialSearch }: { customers: Custom
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <form onSubmit={doSearch} className="flex gap-2">
+        <form onSubmit={doSearch} className="relative flex gap-2">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+            <IconSearch size={15} />
+          </span>
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por nombre o teléfono…"
             aria-label="Buscar clientes"
-            className={inputCls + " w-64"}
+            className={inputCls + " w-64 pl-9"}
           />
           <button type="submit" className={btnSecondary}>Buscar</button>
         </form>
-        <button onClick={openNew} className={btnPrimary + " ml-auto"}>+ Nuevo cliente</button>
+        <button onClick={openNew} className={btnPrimary + " ml-auto"}>
+          <IconPlus size={15} />
+          Nuevo cliente
+        </button>
       </div>
 
       {customers.length === 0 ? (
-        <p className="rounded-xl border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
-          No se encontraron clientes.
-        </p>
+        <EmptyState icon={<IconUsers size={20} />} title="No se encontraron clientes" hint="Prueba con otro nombre o teléfono, o registra uno nuevo." />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
           <table className="w-full">
-            <thead className="border-b border-slate-200 bg-slate-50">
+            <thead className="border-b border-slate-200 bg-slate-50/80">
               <tr>
                 <th className={thCls}>Nombre</th>
                 <th className={thCls}>Teléfono</th>
@@ -104,21 +109,17 @@ export function CustomersTable({ customers, initialSearch }: { customers: Custom
             </thead>
             <tbody className="divide-y divide-slate-100">
               {customers.map((c) => (
-                <tr key={c.id}>
-                  <td className={tdCls}>
-                    <Link href={`/clientes/${c.id}`} className="font-medium text-sky-700 hover:underline">{c.name}</Link>
+                <tr key={c.id} className="transition-colors hover:bg-emerald-50/40">
+                  <td className={tdCls + " whitespace-nowrap"}>
+                    <Link href={`/clientes/${c.id}`} className="font-medium text-emerald-800 hover:underline">{c.name}</Link>
                   </td>
                   <td className={tdCls}>{c.phone}</td>
                   <td className={tdCls}>{c.email ?? "—"}</td>
                   <td className={tdCls}>
-                    {c.active ? (
-                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">Activo</span>
-                    ) : (
-                      <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-600">Inactivo</span>
-                    )}
+                    {c.active ? <Badge tone="success">Activo</Badge> : <Badge>Inactivo</Badge>}
                   </td>
                   <td className={tdCls + " whitespace-nowrap text-right"}>
-                    <button onClick={() => openEdit(c)} className="mr-2 text-sm font-medium text-sky-700 hover:underline">Editar</button>
+                    <button onClick={() => openEdit(c)} className="mr-3 text-sm font-medium text-emerald-800 hover:underline">Editar</button>
                     {c.active && (
                       <button onClick={() => { setFormError(null); setModal({ mode: "deactivate", customer: c }); }} className="text-sm font-medium text-red-600 hover:underline">
                         Desactivar

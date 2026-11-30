@@ -1,67 +1,62 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { getSessionUser } from "@/lib/session";
+import { AdminNav } from "./AdminNav";
 import { LogoutButton } from "./LogoutButton";
+import { IconStore } from "@/components/icons";
 
 export const runtime = "nodejs";
-
-const navItems = [
-  { href: "/dashboard", label: "Panel" },
-  { href: "/clientes", label: "Clientes" },
-  { href: "/productos", label: "Productos" },
-  { href: "/ventas", label: "Ventas" },
-  { href: "/abonos", label: "Abonos" },
-  { href: "/comprobantes", label: "Comprobantes" },
-];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
+  const initials = user.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
   return (
     <div className="flex min-h-screen">
-      <aside className="hidden w-56 flex-col border-r border-slate-200 bg-white md:flex">
-        <div className="border-b border-slate-200 px-4 py-4">
-          <p className="text-sm font-bold">Demo Comercial</p>
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-amber-600">
-            DEMO — datos ficticios
-          </p>
+      <aside className="hidden w-60 shrink-0 flex-col bg-ink-950 md:flex">
+        <div className="flex items-center gap-3 px-4 pb-5 pt-6">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-[0_2px_8px_rgba(16,185,129,0.35)]">
+            <IconStore size={20} />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold text-white">Demo Comercial</p>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-400">DEMO — datos ficticios</p>
+          </div>
         </div>
-        <nav className="flex-1 space-y-1 px-2 py-4" aria-label="Navegación principal">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-400"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="border-t border-slate-200 px-4 py-3">
-          <p className="mb-2 truncate text-xs text-slate-500">{user.name}</p>
-          <LogoutButton />
+        <AdminNav variant="sidebar" />
+        <div className="border-t border-white/10 p-3">
+          <div className="flex items-center gap-3 px-1 py-1">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-800 text-xs font-bold text-emerald-100">
+              {initials}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-medium text-slate-200">{user.name}</p>
+              <p className="truncate text-[11px] text-slate-500">Administrador</p>
+            </div>
+          </div>
+          <LogoutButton variant="sidebar" />
         </div>
       </aside>
-      <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
-          <p className="text-sm font-bold">
-            Demo Comercial <span className="text-[10px] font-semibold uppercase text-amber-600">DEMO</span>
-          </p>
-          <LogoutButton />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3 md:hidden">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+              <IconStore size={16} />
+            </span>
+            <p className="text-sm font-bold text-slate-900">
+              Demo Comercial <span className="ml-1 text-[10px] font-semibold uppercase tracking-wide text-amber-600">DEMO</span>
+            </p>
+          </div>
+          <LogoutButton variant="topbar" />
         </header>
-        <nav className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-2 py-2 md:hidden" aria-label="Navegación móvil">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <main className="flex-1 px-4 py-6 md:px-8">{children}</main>
+        <AdminNav variant="mobile" />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
       </div>
     </div>
   );

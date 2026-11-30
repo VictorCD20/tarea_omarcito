@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { inputCls, btnPrimary, Field } from "@/components/ui";
+import { IconAlert } from "@/components/icons";
 
 export function LoginForm() {
   const router = useRouter();
@@ -36,10 +38,7 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate={false}>
-      <div>
-        <label htmlFor="email" className="mb-1 block text-sm font-medium">
-          Correo electrónico
-        </label>
+      <Field label="Correo electrónico">
         <input
           id="email"
           type="email"
@@ -47,13 +46,11 @@ export function LoginForm() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+          className={inputCls}
+          placeholder="admin@example.test"
         />
-      </div>
-      <div>
-        <label htmlFor="password" className="mb-1 block text-sm font-medium">
-          Contraseña
-        </label>
+      </Field>
+      <Field label="Contraseña">
         <input
           id="password"
           type="password"
@@ -61,19 +58,16 @@ export function LoginForm() {
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+          className={inputCls}
         />
-      </div>
+      </Field>
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700 ring-1 ring-inset ring-red-600/10">
+          <IconAlert size={16} className="mt-0.5 shrink-0" />
           {error}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-400 disabled:opacity-60"
-      >
+      <button type="submit" disabled={loading} className={btnPrimary + " w-full"}>
         {loading ? "Entrando…" : "Iniciar sesión"}
       </button>
     </form>

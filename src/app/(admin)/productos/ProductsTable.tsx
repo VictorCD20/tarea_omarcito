@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/types/domain";
 import { formatMXN } from "@/lib/money";
-import { Modal, Field, inputCls, btnPrimary, btnSecondary, btnDanger, thCls, tdCls } from "@/components/ui";
+import { Modal, Field, Badge, EmptyState, inputCls, btnPrimary, btnSecondary, btnDanger, thCls, tdCls } from "@/components/ui";
+import { IconSearch, IconPlus, IconPackage } from "@/components/icons";
 
 export function ProductsTable({ products, initialSearch }: { products: Product[]; initialSearch: string }) {
   const router = useRouter();
@@ -75,19 +76,25 @@ export function ProductsTable({ products, initialSearch }: { products: Product[]
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <form onSubmit={doSearch} className="flex gap-2">
-          <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nombre…" aria-label="Buscar productos" className={inputCls + " w-64"} />
+        <form onSubmit={doSearch} className="relative flex gap-2">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+            <IconSearch size={15} />
+          </span>
+          <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nombre…" aria-label="Buscar productos" className={inputCls + " w-64 pl-9"} />
           <button type="submit" className={btnSecondary}>Buscar</button>
         </form>
-        <button onClick={openNew} className={btnPrimary + " ml-auto"}>+ Nuevo producto</button>
+        <button onClick={openNew} className={btnPrimary + " ml-auto"}>
+          <IconPlus size={15} />
+          Nuevo producto
+        </button>
       </div>
 
       {products.length === 0 ? (
-        <p className="rounded-xl border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">No se encontraron productos.</p>
+        <EmptyState icon={<IconPackage size={20} />} title="No se encontraron productos" hint="Prueba con otro nombre, o registra un producto nuevo." />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
           <table className="w-full">
-            <thead className="border-b border-slate-200 bg-slate-50">
+            <thead className="border-b border-slate-200 bg-slate-50/80">
               <tr>
                 <th className={thCls}>Nombre</th>
                 <th className={thCls}>Precio</th>
@@ -98,19 +105,15 @@ export function ProductsTable({ products, initialSearch }: { products: Product[]
             </thead>
             <tbody className="divide-y divide-slate-100">
               {products.map((p) => (
-                <tr key={p.id}>
-                  <td className={tdCls + " font-medium"}>{p.name}</td>
-                  <td className={tdCls}>{formatMXN(p.priceCents)}</td>
+                <tr key={p.id} className="transition-colors hover:bg-emerald-50/40">
+                  <td className={tdCls + " whitespace-nowrap font-medium text-slate-800"}>{p.name}</td>
+                  <td className={tdCls + " font-semibold text-slate-900"}>{formatMXN(p.priceCents)}</td>
                   <td className={tdCls + " max-w-xs truncate"}>{p.description ?? "—"}</td>
                   <td className={tdCls}>
-                    {p.active ? (
-                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">Activo</span>
-                    ) : (
-                      <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-600">Inactivo</span>
-                    )}
+                    {p.active ? <Badge tone="success">Activo</Badge> : <Badge>Inactivo</Badge>}
                   </td>
                   <td className={tdCls + " whitespace-nowrap text-right"}>
-                    <button onClick={() => openEdit(p)} className="mr-2 text-sm font-medium text-sky-700 hover:underline">Editar</button>
+                    <button onClick={() => openEdit(p)} className="mr-3 text-sm font-medium text-emerald-800 hover:underline">Editar</button>
                     {p.active && (
                       <button onClick={() => { setFormError(null); setModal({ mode: "deactivate", product: p }); }} className="text-sm font-medium text-red-600 hover:underline">
                         Desactivar

@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-paper: #f5f3ee;
+  --color-ink-950: #0a1714;
+  --color-ink-900: #11211d;
+  --color-ink-800: #193029;
+  --color-ink-700: #234039;
+}
+
+::selection {
+  background-color: #a7f3d0;
+  color: #064e3b;
+}

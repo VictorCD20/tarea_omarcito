@@ -1,4 +1,5 @@
 import { listCustomers } from "@/data/repositories/customers";
+import { PageHeader } from "@/components/ui";
 import { CustomersTable } from "./CustomersTable";
 
 export const runtime = "nodejs";
@@ -8,7 +9,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
   const customers = listCustomers(search);
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">Clientes</h1>
+      <PageHeader title="Clientes" description="Directorio de clientes y acceso a su estado de cuenta." />
       <CustomersTable customers={customers} initialSearch={search ?? ""} />
     </div>
   );

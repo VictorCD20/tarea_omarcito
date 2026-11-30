@@ -1,9 +1,8 @@
+import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
-import { getDb } from "./db";
 
-export function runMigrations(): string[] {
-  const db = getDb();
+export function runMigrations(db: DatabaseSync): string[] {
   db.exec(
     "CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"
   );

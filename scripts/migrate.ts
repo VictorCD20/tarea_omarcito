@@ -1,7 +1,7 @@
 import { runMigrations } from "../src/lib/migrate";
-import { dbFilePath } from "../src/lib/db";
+import { getDb, dbFilePath } from "../src/lib/db";
 
-const applied = runMigrations();
+const applied = runMigrations(getDb());
 console.log(`BD: ${dbFilePath()}`);
 if (applied.length === 0) {
   console.log("Migraciones: ninguna pendiente (esquema al día).");

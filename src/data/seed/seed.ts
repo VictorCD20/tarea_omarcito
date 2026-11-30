@@ -6,13 +6,10 @@
  * Totales esperados (octubre 2026, ver docs/pruebas-uat.md):
  *   vendido vigente: $3,500.00 | cobrado: $1,600.00 | por cobrar: $1,900.00
  */
-import { getDb } from "../../lib/db";
-import { runMigrations } from "../../lib/migrate";
+import { DatabaseSync } from "node:sqlite";
 import { hashPassword } from "../../lib/passwords";
 
-export function runSeed(): void {
-  runMigrations();
-  const db = getDb();
+export function runSeed(db: DatabaseSync): void {
 
   const existing = db.prepare("SELECT COUNT(*) AS n FROM users").get() as { n: number };
   if (existing.n > 0) {

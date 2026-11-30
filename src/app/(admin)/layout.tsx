@@ -44,21 +44,19 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="sticky top-0 z-40 md:hidden">
-          <header className="flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <IconStore size={16} />
-              </span>
-              <p className="text-sm font-bold text-slate-900">
-                Demo Comercial <span className="ml-1 text-[10px] font-semibold uppercase tracking-wide text-amber-600">DEMO</span>
-              </p>
-            </div>
-            <LogoutButton variant="topbar" />
-          </header>
-          <AdminNav variant="mobile" />
-        </div>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
+        <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3 md:hidden">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+              <IconStore size={16} />
+            </span>
+            <p className="text-sm font-bold text-slate-900">
+              Demo Comercial <span className="ml-1 text-[10px] font-semibold uppercase tracking-wide text-amber-600">DEMO</span>
+            </p>
+          </div>
+          <LogoutButton variant="topbar" />
+        </header>
+        <AdminNav variant="mobile" />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 md:px-8 md:pb-8 md:pt-8">{children}</main>
       </div>
     </div>
   );

@@ -22,21 +22,26 @@ export function AdminNav({ variant }: { variant: "sidebar" | "mobile" }) {
 
   if (variant === "mobile") {
     return (
-      <nav className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-2 py-1.5 md:hidden" aria-label="Navegación móvil">
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-slate-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        aria-label="Navegación móvil"
+      >
         {items.map((item) => {
           const active = isActive(pathname, item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-label={item.label}
               aria-current={active ? "page" : undefined}
-              className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                active ? "bg-emerald-50 text-emerald-800" : "text-slate-600 hover:bg-slate-100"
+              title={item.soon ? `${item.label} — próximamente` : item.label}
+              className={`relative flex h-14 w-full items-center justify-center transition-colors ${
+                active ? "text-emerald-700" : "text-slate-500 hover:text-slate-800"
               }`}
             >
-              <item.icon size={16} />
-              {item.label}
-              {item.soon && <span className="text-[10px] font-medium uppercase text-slate-400">· pronto</span>}
+              {active && <span className="absolute inset-x-2 top-0 h-0.5 rounded-full bg-emerald-600" aria-hidden="true" />}
+              <item.icon size={22} />
+              {item.soon && <span className="absolute right-3 top-2.5 h-1.5 w-1.5 rounded-full bg-slate-300" aria-hidden="true" />}
             </Link>
           );
         })}

@@ -45,7 +45,7 @@ export function AdminNav({ variant }: { variant: "sidebar" | "mobile" }) {
   }
 
   return (
-    <nav className="flex-1 space-y-0.5 px-3 py-4" aria-label="Navegación principal">
+    <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4" aria-label="Navegación principal">
       {items.map((item) => {
         const active = isActive(pathname, item.href);
         return (

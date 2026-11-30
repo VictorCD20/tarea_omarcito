@@ -249,3 +249,13 @@ Asignación real de integrantes; identidad visual final; biblioteca SQLite/PDF/p
 - Tablero Trello: https://trello.com/b/xPNM0aMl/proyecto-u2-formulacion-de-proyectos (historias US01–US20 consultadas previamente).
 - GitHub: https://github.com/VictorCD20/tarea_omarcito (metadata y raíz consultadas el 30/11/2026).
 - Tarea de cierre proyecto.pdf, secciones A–D y criterios de evaluación proporcionados por el usuario.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

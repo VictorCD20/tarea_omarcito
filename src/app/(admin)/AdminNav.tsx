@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconDashboard, IconUsers, IconPackage, IconCart, IconCoins, IconReceipt } from "@/components/icons";
 
-const items = [
+const items: { href: string; label: string; icon: typeof IconDashboard; soon?: boolean }[] = [
   { href: "/dashboard", label: "Panel", icon: IconDashboard },
   { href: "/clientes", label: "Clientes", icon: IconUsers },
   { href: "/productos", label: "Productos", icon: IconPackage },
-  { href: "/ventas", label: "Ventas", icon: IconCart, soon: true },
-  { href: "/abonos", label: "Abonos", icon: IconCoins, soon: true },
-  { href: "/comprobantes", label: "Comprobantes", icon: IconReceipt, soon: true },
+  { href: "/ventas", label: "Ventas", icon: IconCart },
+  { href: "/abonos", label: "Abonos", icon: IconCoins },
+  { href: "/comprobantes", label: "Comprobantes", icon: IconReceipt },
 ];
 
 function isActive(pathname: string, href: string) {

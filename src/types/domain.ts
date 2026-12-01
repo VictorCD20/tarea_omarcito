@@ -56,3 +56,21 @@ export interface Payment {
   voidedAt: string | null;
   voidReason: string | null;
 }
+
+export interface SaleSummary extends Sale {
+  customerName: string;
+  itemsCount: number;
+  totalCents: number;
+  paidCents: number;
+  balanceCents: number;
+  status: SaleStatus;
+}
+
+export interface SaleDetail extends SaleSummary {
+  items: SaleItem[];
+  payments: Payment[];
+}
+
+export interface PaymentEntry extends Payment {
+  customerName: string;
+}

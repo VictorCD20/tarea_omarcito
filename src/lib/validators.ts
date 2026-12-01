@@ -21,3 +21,21 @@ export const productSchema = z.object({
 export const reasonSchema = z.object({
   reason: z.string().trim().min(3, "El motivo es obligatorio (mínimo 3 caracteres).").max(300),
 });
+
+export const createSaleSchema = z.object({
+  customerId: z.string().min(1, "Selecciona un cliente."),
+  items: z
+    .array(
+      z.object({
+        productId: z.string().min(1, "Selecciona un producto."),
+        quantity: z.number().int("La cantidad debe ser entera.").positive("La cantidad debe ser mayor a cero.").max(9999),
+      })
+    )
+    .min(1, "Agrega al menos un producto.")
+    .max(50),
+  initialPaymentCents: z.number().int("El pago inicial debe ser un entero en centavos.").min(0, "No puede ser negativo."),
+});
+
+export const paymentSchema = z.object({
+  amountCents: z.number().int("El abono debe ser un entero en centavos.").positive("El abono debe ser mayor a cero."),
+});

@@ -62,7 +62,11 @@ export default async function ClienteDetallePage({ params }: { params: Promise<{
         </dl>
 
         <p className="border-t border-slate-100 px-6 py-3 text-xs text-slate-500">
-          El estado de cuenta detallado (ventas y abonos) se implementará en la fase F4.
+          Estado de cuenta:{" "}
+          <Link href={`/ventas?cliente=${customer.id}`} className="font-medium text-emerald-800 hover:underline">
+            ver ventas y saldos de este cliente
+          </Link>
+          .
         </p>
       </Card>
     </div>

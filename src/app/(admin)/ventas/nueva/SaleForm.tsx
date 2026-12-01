@@ -6,6 +6,8 @@ import type { Customer, Product } from "@/types/domain";
 import { formatMXN, mxnToCents } from "@/lib/money";
 import { Card, Field, inputCls, btnPrimary, btnSecondary } from "@/components/ui";
 import { IconPlus, IconX } from "@/components/icons";
+import { apiFetch } from "@/lib/api-client";
+import { useToast } from "@/components/toast";
 
 type Line = { productId: string; quantity: string };
 
@@ -17,6 +19,7 @@ export function SaleForm({ customers, products }: { customers: Customer[]; produ
   const [formError, setFormError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const toast = useToast();
 
   const priceOf = useMemo(() => new Map(products.map((p) => [p.id, p.priceCents])), [products]);
 
@@ -51,7 +54,7 @@ export function SaleForm({ customers, products }: { customers: Customer[]; produ
     if (initialCents > totalCents) return setFormError("El pago inicial no puede ser mayor al total.");
 
     setLoading(true);
-    const res = await fetch("/api/sales", {
+    const res = await apiFetch("/api/sales", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ customerId, items, initialPaymentCents: initialCents }),
@@ -64,6 +67,7 @@ export function SaleForm({ customers, products }: { customers: Customer[]; produ
       return;
     }
     const body = await res.json();
+    toast("Venta registrada.");
     router.push(`/ventas/${body.data.id}`);
     router.refresh();
   }

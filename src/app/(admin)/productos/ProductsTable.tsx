@@ -6,6 +6,8 @@ import type { Product } from "@/types/domain";
 import { formatMXN } from "@/lib/money";
 import { Modal, Field, Badge, EmptyState, inputCls, btnPrimary, btnSecondary, btnDanger, thCls, tdCls } from "@/components/ui";
 import { IconSearch, IconPlus, IconPackage } from "@/components/icons";
+import { apiFetch } from "@/lib/api-client";
+import { useToast } from "@/components/toast";
 
 export function ProductsTable({ products, initialSearch }: { products: Product[]; initialSearch: string }) {
   const router = useRouter();
@@ -17,6 +19,7 @@ export function ProductsTable({ products, initialSearch }: { products: Product[]
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const toast = useToast();
 
   function openNew() {
     setName(""); setPrice(""); setDescription(""); setErrors({}); setFormError(null);
@@ -43,7 +46,7 @@ export function ProductsTable({ products, initialSearch }: { products: Product[]
     }
     setLoading(true); setErrors({}); setFormError(null);
     const isEdit = modal.mode === "edit";
-    const res = await fetch(isEdit ? `/api/products/${modal.product.id}` : "/api/products", {
+    const res = await apiFetch(isEdit ? `/api/products/${modal.product.id}` : "/api/products", {
       method: isEdit ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, priceCents, description }),
@@ -56,13 +59,14 @@ export function ProductsTable({ products, initialSearch }: { products: Product[]
       return;
     }
     setModal(null);
+    toast(isEdit ? "Producto actualizado." : "Producto registrado.");
     router.refresh();
   }
 
   async function deactivate() {
     if (!modal || modal.mode !== "deactivate") return;
     setLoading(true); setFormError(null);
-    const res = await fetch(`/api/products/${modal.product.id}/deactivate`, { method: "POST" });
+    const res = await apiFetch(`/api/products/${modal.product.id}/deactivate`, { method: "POST" });
     setLoading(false);
     if (!res.ok) {
       const body = await res.json().catch(() => null);
@@ -70,6 +74,7 @@ export function ProductsTable({ products, initialSearch }: { products: Product[]
       return;
     }
     setModal(null);
+    toast("Producto desactivado.");
     router.refresh();
   }
 

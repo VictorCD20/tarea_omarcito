@@ -3,6 +3,7 @@ import { getSessionUser } from "@/lib/session";
 import { AdminNav } from "./AdminNav";
 import { LogoutButton } from "./LogoutButton";
 import { IconStore } from "@/components/icons";
+import { ToastProvider } from "@/components/toast";
 
 export const runtime = "nodejs";
 
@@ -56,7 +57,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <LogoutButton variant="topbar" />
         </header>
         <AdminNav variant="mobile" />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 md:px-8 md:pb-8 md:pt-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 md:px-8 md:pb-8 md:pt-8">
+          <ToastProvider>{children}</ToastProvider>
+        </main>
       </div>
     </div>
   );

@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { formatMXN, mxnToCents } from "@/lib/money";
 import { Modal, Field, inputCls, btnPrimary, btnSecondary, btnDanger } from "@/components/ui";
 import { IconCoins, IconAlert } from "@/components/icons";
+import { apiFetch } from "@/lib/api-client";
+import { useToast } from "@/components/toast";
 
 type Props =
   | { mode: "manage"; saleId: string; status: string; balanceCents: number }
@@ -17,15 +19,16 @@ export function SaleActions(props: Props) {
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const toast = useToast();
 
   function open(m: "abono" | "cancel" | "void") {
     setAmount(""); setReason(""); setError(null);
     setModal(m);
   }
 
-  async function post(url: string, body: unknown): Promise<boolean> {
+  async function post(url: string, body: unknown, successMsg: string): Promise<boolean> {
     setLoading(true); setError(null);
-    const res = await fetch(url, {
+    const res = await apiFetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -37,6 +40,7 @@ export function SaleActions(props: Props) {
       return false;
     }
     setModal(null);
+    toast(successMsg);
     router.refresh();
     return true;
   }
@@ -52,7 +56,7 @@ export function SaleActions(props: Props) {
             <p className="mb-4 text-sm text-slate-700">
               El movimiento se conservará marcado como anulado y el saldo se recalculará sin ese importe.
             </p>
-            <form onSubmit={(e) => { e.preventDefault(); post(`/api/payments/${props.paymentId}/void`, { reason }); }} className="space-y-4">
+            <form onSubmit={(e) => { e.preventDefault(); post(`/api/payments/${props.paymentId}/void`, { reason }, "Abono anulado."); }} className="space-y-4">
               <Field label="Motivo de la anulación *">
                 <input className={inputCls} value={reason} onChange={(e) => setReason(e.target.value)} required minLength={3} maxLength={300} />
               </Field>
@@ -93,7 +97,7 @@ export function SaleActions(props: Props) {
               const cents = mxnToCents(amount);
               if (cents === null) return setError("Escribe un monto válido mayor a cero.");
               if (cents > balanceCents) return setError("El abono no puede ser mayor al saldo pendiente.");
-              post(`/api/sales/${saleId}/payments`, { amountCents: cents });
+              post(`/api/sales/${saleId}/payments`, { amountCents: cents }, "Abono registrado.");
             }}
             className="space-y-4"
           >
@@ -114,7 +118,7 @@ export function SaleActions(props: Props) {
           <p className="mb-4 text-sm text-slate-700">
             La cancelación es administrativa: se conservan artículos y pagos como historial, se bloquean abonos futuros y el saldo deja de contar para cobranza. No simula devolución bancaria.
           </p>
-          <form onSubmit={(e) => { e.preventDefault(); post(`/api/sales/${saleId}/cancel`, { reason }); }} className="space-y-4">
+          <form onSubmit={(e) => { e.preventDefault(); post(`/api/sales/${saleId}/cancel`, { reason }, "Venta cancelada."); }} className="space-y-4">
             <Field label="Motivo de la cancelación *">
               <input className={inputCls} value={reason} onChange={(e) => setReason(e.target.value)} required minLength={3} maxLength={300} />
             </Field>

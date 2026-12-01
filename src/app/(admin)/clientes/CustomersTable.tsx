@@ -6,6 +6,8 @@ import Link from "next/link";
 import type { Customer } from "@/types/domain";
 import { Modal, Field, Badge, EmptyState, inputCls, btnPrimary, btnSecondary, btnDanger, thCls, tdCls } from "@/components/ui";
 import { IconSearch, IconPlus, IconUsers } from "@/components/icons";
+import { apiFetch } from "@/lib/api-client";
+import { useToast } from "@/components/toast";
 
 type Errors = Record<string, string>;
 
@@ -19,6 +21,7 @@ export function CustomersTable({ customers, initialSearch }: { customers: Custom
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const toast = useToast();
 
   function openNew() {
     setName(""); setPhone(""); setEmail(""); setErrors({}); setFormError(null);
@@ -40,7 +43,7 @@ export function CustomersTable({ customers, initialSearch }: { customers: Custom
     if (!modal || modal.mode === "deactivate") return;
     setLoading(true); setErrors({}); setFormError(null);
     const isEdit = modal.mode === "edit";
-    const res = await fetch(isEdit ? `/api/customers/${modal.customer.id}` : "/api/customers", {
+    const res = await apiFetch(isEdit ? `/api/customers/${modal.customer.id}` : "/api/customers", {
       method: isEdit ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, phone, email }),
@@ -53,13 +56,14 @@ export function CustomersTable({ customers, initialSearch }: { customers: Custom
       return;
     }
     setModal(null);
+    toast(isEdit ? "Cliente actualizado." : "Cliente registrado.");
     router.refresh();
   }
 
   async function deactivate() {
     if (!modal || modal.mode !== "deactivate") return;
     setLoading(true); setFormError(null);
-    const res = await fetch(`/api/customers/${modal.customer.id}/deactivate`, { method: "POST" });
+    const res = await apiFetch(`/api/customers/${modal.customer.id}/deactivate`, { method: "POST" });
     setLoading(false);
     if (!res.ok) {
       const body = await res.json().catch(() => null);
@@ -67,6 +71,7 @@ export function CustomersTable({ customers, initialSearch }: { customers: Custom
       return;
     }
     setModal(null);
+    toast("Cliente desactivado.");
     router.refresh();
   }
 

@@ -18,7 +18,33 @@ export default async function ComprobantesPage() {
       {sales.length === 0 ? (
         <EmptyState icon={<IconReceipt size={20} />} title="Sin ventas" hint="Los comprobantes se generan desde las ventas registradas." />
       ) : (
-        <Card className="overflow-x-auto">
+        <>
+        <div className="space-y-2 md:hidden">
+          {sales.map((s) => (
+            <div key={s.id} className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <Link href={`/ventas/${s.id}`} className="text-sm font-medium text-emerald-800 hover:underline">
+                    Venta <VentasFolio id={s.id} />
+                  </Link>
+                  <p className="truncate text-xs text-slate-500">{s.customerName}</p>
+                </div>
+                {statusBadge(s.status)}
+              </div>
+              <div className="mt-2 flex items-end justify-between gap-2">
+                <div>
+                  <p className="text-base font-bold tabular-nums text-slate-900">{formatMXN(s.totalCents)}</p>
+                  <p className="text-xs text-slate-500">{fmtFecha(s.createdAt)}</p>
+                </div>
+                <a href={`/api/sales/${s.id}/receipt`} target="_blank" rel="noreferrer" className={btnSecondary + " shrink-0 !px-3 !py-1.5 text-xs"}>
+                  <IconReceipt size={13} />
+                  PDF de venta
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <Card className="hidden overflow-x-auto md:block">
           <table className="w-full">
             <thead className="border-b border-slate-200 bg-slate-50/80">
               <tr>
@@ -53,6 +79,7 @@ export default async function ComprobantesPage() {
             </tbody>
           </table>
         </Card>
+        </>
       )}
       <p className="mt-3 text-xs text-slate-500">
         Los comprobantes de cada abono se generan desde el historial de pagos de la venta o desde la sección Abonos.

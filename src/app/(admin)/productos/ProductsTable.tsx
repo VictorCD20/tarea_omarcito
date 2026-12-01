@@ -92,7 +92,32 @@ export function ProductsTable({ products, initialSearch }: { products: Product[]
       {products.length === 0 ? (
         <EmptyState icon={<IconPackage size={20} />} title="No se encontraron productos" hint="Prueba con otro nombre, o registra un producto nuevo." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+        <>
+        <div className="space-y-2 md:hidden">
+          {products.map((p) => (
+            <div key={p.id} className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-slate-800">{p.name}</p>
+                  {p.description && <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">{p.description}</p>}
+                </div>
+                {p.active ? <Badge tone="success">Activo</Badge> : <Badge>Inactivo</Badge>}
+              </div>
+              <div className="mt-2 flex items-center justify-between gap-2">
+                <p className="text-base font-bold tabular-nums text-slate-900">{formatMXN(p.priceCents)}</p>
+                <div className="flex items-center gap-3">
+                  <button onClick={() => openEdit(p)} className="text-xs font-medium text-emerald-800 hover:underline">Editar</button>
+                  {p.active && (
+                    <button onClick={() => { setFormError(null); setModal({ mode: "deactivate", product: p }); }} className="text-xs font-medium text-red-600 hover:underline">
+                      Desactivar
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)] md:block">
           <table className="w-full">
             <thead className="border-b border-slate-200 bg-slate-50/80">
               <tr>
@@ -125,6 +150,7 @@ export function ProductsTable({ products, initialSearch }: { products: Product[]
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {modal && modal.mode !== "deactivate" && (

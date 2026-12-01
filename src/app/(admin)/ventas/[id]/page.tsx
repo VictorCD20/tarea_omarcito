@@ -70,7 +70,18 @@ export default async function VentaDetallePage({ params }: { params: Promise<{ i
           </p>
         )}
 
-        <div className="overflow-x-auto px-6 py-5">
+        <div className="divide-y divide-slate-100 px-6 py-3 md:hidden">
+          {sale.items.map((it) => (
+            <div key={it.id} className="flex items-baseline justify-between gap-3 py-2">
+              <div className="min-w-0">
+                <p className="truncate text-sm text-slate-800">{it.productNameSnapshot}</p>
+                <p className="text-xs tabular-nums text-slate-500">{it.quantity} × {formatMXN(it.unitPriceCents)}</p>
+              </div>
+              <p className="shrink-0 text-sm font-medium tabular-nums text-slate-900">{formatMXN(it.unitPriceCents * it.quantity)}</p>
+            </div>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto px-6 py-5 md:block">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
@@ -122,7 +133,36 @@ export default async function VentaDetallePage({ params }: { params: Promise<{ i
         {sale.payments.length === 0 ? (
           <p className="px-6 py-6 text-sm text-slate-500">Sin pagos registrados — la venta quedó a crédito completo.</p>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          <div className="divide-y divide-slate-100 md:hidden">
+            {sale.payments.map((p) => (
+              <div key={p.id} className={`px-6 py-3 ${p.voidedAt ? "bg-red-50/40" : ""}`}>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-sm text-slate-800">{p.kind === "initial" ? "Pago inicial" : "Abono"}</p>
+                    <p className="text-xs text-slate-500">{fmtFechaHora(p.createdAt)}</p>
+                  </div>
+                  {p.voidedAt ? <Badge tone="danger">Anulado</Badge> : <Badge tone="success">Vigente</Badge>}
+                </div>
+                <div className="mt-1.5 flex items-end justify-between gap-2">
+                  <div className="text-xs">
+                    <p className={`text-base font-bold tabular-nums ${p.voidedAt ? "text-red-500 line-through" : "text-slate-900"}`}>{formatMXN(p.amountCents)}</p>
+                    <p className="mt-0.5 text-slate-500">Saldo posterior: {p.voidedAt ? "—" : formatMXN(saldos.get(p.id) ?? 0)}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <a href={`/api/payments/${p.id}/receipt`} target="_blank" rel="noreferrer" className="text-xs font-medium text-emerald-800 hover:underline">
+                      PDF
+                    </a>
+                    {!p.voidedAt && p.kind === "installment" && !sale.cancelledAt && (
+                      <SaleActions mode="void" saleId={sale.id} paymentId={p.id} />
+                    )}
+                  </div>
+                </div>
+                {p.voidedAt && <p className="mt-1 text-xs text-slate-500">{p.voidReason}</p>}
+              </div>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/60">
@@ -162,6 +202,7 @@ export default async function VentaDetallePage({ params }: { params: Promise<{ i
               </tbody>
             </table>
           </div>
+          </>
         )}
       </Card>
 

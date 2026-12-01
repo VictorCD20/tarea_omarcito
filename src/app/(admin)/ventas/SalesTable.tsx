@@ -62,7 +62,32 @@ export function SalesTable({
       {sales.length === 0 ? (
         <EmptyState icon={<IconCart size={20} />} title="No hay ventas con esos filtros" hint="Registra una nueva venta o ajusta los filtros." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+        <>
+        <div className="space-y-2 md:hidden">
+          {sales.map((s) => (
+            <Link key={s.id} href={`/ventas/${s.id}`} className="block rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.05)] transition-colors active:bg-emerald-50/40">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-emerald-800">Venta <VentasFolio id={s.id} /></p>
+                  <p className="truncate text-xs text-slate-500">{s.customerName} · {fmtFecha(s.createdAt)}</p>
+                </div>
+                {statusBadge(s.status)}
+              </div>
+              <div className="mt-2 flex items-end justify-between gap-2 text-xs">
+                <div>
+                  <span className="text-slate-400">Total </span>
+                  <span className="font-semibold tabular-nums text-slate-800">{formatMXN(s.totalCents)}</span>
+                  <span className="ml-3 text-slate-400">Pagado </span>
+                  <span className="font-semibold tabular-nums text-emerald-700">{formatMXN(s.paidCents)}</span>
+                </div>
+                <span className={`font-bold tabular-nums ${s.balanceCents > 0 && s.status !== "CANCELADA" ? "text-red-600" : "text-slate-500"}`}>
+                  {s.status === "CANCELADA" ? "—" : `Saldo ${formatMXN(s.balanceCents)}`}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)] md:block">
           <table className="w-full">
             <thead className="border-b border-slate-200 bg-slate-50/80">
               <tr>
@@ -96,6 +121,7 @@ export function SalesTable({
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

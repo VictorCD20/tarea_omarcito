@@ -96,7 +96,30 @@ export function CustomersTable({ customers, initialSearch }: { customers: Custom
       {customers.length === 0 ? (
         <EmptyState icon={<IconUsers size={20} />} title="No se encontraron clientes" hint="Prueba con otro nombre o teléfono, o registra uno nuevo." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+        <>
+        <div className="space-y-2 md:hidden">
+          {customers.map((c) => (
+            <div key={c.id} className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <Link href={`/clientes/${c.id}`} className="block truncate text-sm font-medium text-emerald-800 hover:underline">{c.name}</Link>
+                  <p className="text-xs tabular-nums text-slate-500">{c.phone}</p>
+                  {c.email && <p className="truncate text-xs text-slate-500">{c.email}</p>}
+                </div>
+                {c.active ? <Badge tone="success">Activo</Badge> : <Badge>Inactivo</Badge>}
+              </div>
+              <div className="mt-2 flex items-center justify-end gap-3 border-t border-slate-100 pt-2">
+                <button onClick={() => openEdit(c)} className="text-xs font-medium text-emerald-800 hover:underline">Editar</button>
+                {c.active && (
+                  <button onClick={() => { setFormError(null); setModal({ mode: "deactivate", customer: c }); }} className="text-xs font-medium text-red-600 hover:underline">
+                    Desactivar
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)] md:block">
           <table className="w-full">
             <thead className="border-b border-slate-200 bg-slate-50/80">
               <tr>
@@ -131,6 +154,7 @@ export function CustomersTable({ customers, initialSearch }: { customers: Custom
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {modal && modal.mode !== "deactivate" && (

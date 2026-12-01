@@ -171,7 +171,7 @@ export default async function VentaDetallePage({ params }: { params: Promise<{ i
                   <th className={thCls}>Monto</th>
                   <th className={thCls}>Saldo posterior</th>
                   <th className={thCls}>Estado</th>
-                  <th className={thCls}><span className="sr-only">Acciones</span></th>
+                  <th className={thCls + " w-px"}><span className="sr-only">Acciones</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -189,7 +189,7 @@ export default async function VentaDetallePage({ params }: { params: Promise<{ i
                       )}
                       {p.voidedAt && <p className="mt-1 max-w-40 text-xs text-slate-500">{p.voidReason}</p>}
                     </td>
-                    <td className={tdCls + " whitespace-nowrap text-right"}>
+                    <td className={tdCls + " w-px whitespace-nowrap text-right"}>
                       <a href={`/api/payments/${p.id}/receipt`} target="_blank" rel="noreferrer" className="mr-3 text-xs font-medium text-emerald-800 hover:underline">
                         PDF
                       </a>

@@ -64,7 +64,7 @@ export default async function AbonosPage() {
                 <th className={thCls}>Tipo</th>
                 <th className={thCls}>Monto</th>
                 <th className={thCls}>Estado</th>
-                <th className={thCls}><span className="sr-only">Comprobante</span></th>
+                <th className={thCls + " w-px"}><span className="sr-only">Comprobante</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -82,7 +82,7 @@ export default async function AbonosPage() {
                   <td className={tdCls}>
                     {p.voidedAt ? <Badge tone="danger">Anulado</Badge> : <Badge tone="success">Vigente</Badge>}
                   </td>
-                  <td className={tdCls + " text-right"}>
+                  <td className={tdCls + " w-px whitespace-nowrap text-right"}>
                     <a href={`/api/payments/${p.id}/receipt`} target="_blank" rel="noreferrer" className="text-xs font-medium text-emerald-800 hover:underline">
                       PDF
                     </a>

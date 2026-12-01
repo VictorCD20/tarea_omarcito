@@ -53,7 +53,7 @@ export default async function ComprobantesPage() {
                 <th className={thCls}>Cliente</th>
                 <th className={thCls}>Total</th>
                 <th className={thCls}>Estado</th>
-                <th className={thCls}><span className="sr-only">Comprobantes</span></th>
+                <th className={thCls + " w-px"}><span className="sr-only">Comprobantes</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -68,7 +68,7 @@ export default async function ComprobantesPage() {
                   <td className={tdCls + " whitespace-nowrap"}>{s.customerName}</td>
                   <td className={tdCls}>{formatMXN(s.totalCents)}</td>
                   <td className={tdCls}>{statusBadge(s.status)}</td>
-                  <td className={tdCls + " whitespace-nowrap text-right"}>
+                  <td className={tdCls + " w-px whitespace-nowrap text-right"}>
                     <a href={`/api/sales/${s.id}/receipt`} target="_blank" rel="noreferrer" className={btnSecondary + " !px-3 !py-1.5 text-xs"}>
                       <IconReceipt size={13} />
                       PDF de venta
